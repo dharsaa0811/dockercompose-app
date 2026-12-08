@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Docker Compose Demo</title>
+</head>
+
+<body>
+
+    <h1>My Docker Compose Application</h1>
+
+    <button onclick="callBackend()">Call Backend</button>
+
+    <h2 id="result"></h2>
+
+    <script>
+
+        function callBackend() {
+
+            fetch("/api/hello")
+
+                .then(response => response.text())
+
+                .then(data => {
+
+                    document.getElementById("result").innerText = data;
+
+                })
+
+                .catch(error => {
+
+                    document.getElementById("result").innerText =
+                        "Backend connection failed";
+
+                    console.log(error);
+
+                });
+        }
+
+    </script>
+
+</body>
+
+</html>
+
